@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Genie</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <strong>Twiggy <span>Genie</span></strong>
+    <nav id="nav" hidden>
+      <button id="btn-profile">Profile</button>
+      <button id="btn-token" title="Copy your bearer token for MCP clients">Copy MCP token</button>
+      <button id="btn-reset">New chat</button>
+      <button id="btn-logout">Log out</button>
+    </nav>
+  </header>
+
+  <section id="auth" class="card">
+    <h2 id="auth-title">Log in</h2>
+    <form id="auth-form">
+      <label>Email <input name="email" type="email" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+      <div id="signup-fields" hidden></div>
+      <button class="primary">Continue</button>
+      <p id="auth-error" class="error" role="alert"></p>
+    </form>
+    <button id="toggle-auth" class="link">New here? Sign up</button>
+  </section>
+
+  <section id="profile" class="card" hidden>
+    <h2>Your profile</h2>
+    <form id="profile-form">
+      <div id="profile-fields"></div>
+      <button class="primary">Save</button>
+      <button type="button" id="profile-close">Close</button>
+      <p id="profile-error" class="error" role="alert"></p>
+    </form>
+  </section>
+
+  <template id="profile-template">
+    <label>Name <input name="name" required></label>
+    <label>City <select name="city"></select></label>
+    <label>Delivery address <input name="address" required></label>
+    <label>Diet
+      <select name="diet">
+        <option value="veg">Vegetarian</option><option value="nonveg">Non-veg</option>
+        <option value="jain">Jain</option><option value="eggetarian">Eggetarian</option>
+      </select>
+    </label>
+    <label>Allergens (comma separated) <input name="allergens" placeholder="peanut, dairy"></label>
+    <label>Default budget (₹) <input name="budget" type="number" min="1" value="500" required></label>
+  </template>
+
+  <main id="app" hidden>
+    <section class="chat">
+      <div id="messages" aria-live="polite"></div>
+      <form id="chat-form">
+        <button type="button" id="mic" title="Speak">🎤</button>
+        <input id="chat-input" placeholder="spicy veg under ₹300 in 30 minutes, no peanuts" maxlength="500" autocomplete="off">
+        <button class="primary">Send</button>
+      </form>
+      <label class="inline"><input type="checkbox" id="speak"> Read replies aloud</label>
+      <label class="inline"><input type="checkbox" id="hindi"> Hindi voice input</label>
+    </section>
+    <aside>
+      <section class="card">
+        <h3>Cart</h3>
+        <div id="cart">Empty</div>
+        <button id="btn-group">Start group order</button>
+        <p id="group-link"></p>
+      </section>
+      <section class="card">
+        <h3>Orders</h3>
+        <div id="orders">No orders yet</div>
+      </section>
+    </aside>
+  </main>
+  <script src="/app.js" type="module"></script>
+</body>
+</html>

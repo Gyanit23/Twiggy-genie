@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twiggy Group Order</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>Twiggy <span>Group Order</span></strong></header>
+  <section class="card">
+    <h2 id="title">Loading…</h2>
+    <form id="form">
+      <label>Your name <input id="name" required maxlength="30"></label>
+      <label>Your diet
+        <select id="diet"><option value="nonveg">Anything</option><option value="eggetarian">Eggetarian</option><option value="veg">Vegetarian</option><option value="jain">Jain</option></select>
+      </label>
+      <label>Your allergens <input id="allergens" placeholder="peanut, dairy"></label>
+      <label>Dish <select id="dish" required></select></label>
+      <label>Quantity <input id="quantity" type="number" min="1" max="10" value="1"></label>
+      <button class="primary">Add to shared cart</button>
+      <p id="error" class="error" role="alert"></p>
+    </form>
+    <h3>In the cart</h3>
+    <div id="items"></div>
+  </section>
+  <script src="/group.js" type="module"></script>
+</body>
+</html>
